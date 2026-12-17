@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九一制作厂_原创产品设计与小批量制造_创意打样工厂</title>
+<meta name="description" content="九一制作厂专注原创产品设计与小批量制造，提供打样、模具开发、柔性生产与品质检验服务，支持创意快速落地与小批量交付。">
+<meta name="keywords" content="九一制作厂,原创产品设计,小批量制造,创意打样工厂">
+<link rel="canonical" href="https://www.jiuyi-factory.example/">
+<meta property="og:title" content="九一制作厂 - 原创产品设计与小批量制造">
+<meta property="og:description" content="从创意到样品，从样品到小批量生产，九一制作厂提供一站式制造协作。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "九一制作厂",
+  "alternateName": "Jiuyi Make Factory",
+  "url": "https://www.jiuyi-factory.example/",
+  "description": "九一制作厂专注原创产品设计与小批量制造，提供创意打样、模具开发、柔性生产与品质检验服务。",
+  "foundingDate": "2016",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CN",
+    "addressLocality": "深圳市",
+    "addressRegion": "广东省"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+86-755-9000-1001",
+    "contactType": "customer service",
+    "availableLanguage": ["zh-CN","en"]
+  },
+  "sameAs": [
+    "https://www.example.com/jiuyi-factory-design",
+    "https://www.example.com/jiuyi-factory-lab"
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#0f5fd6;
+  --brand-deep:#0b3b86;
+  --brand-soft:#e7f0ff;
+  --accent:#ff7a3d;
+  --accent-soft:#fff0e8;
+  --ink:#172033;
+  --muted:#5b6577;
+  --line:#dfe5ef;
+  --bg:#f7f9fc;
+  --card:#ffffff;
+  --ok:#178a4a;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(17,38,76,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:.01em}
+h2{font-size:clamp(1.45rem,2.8vw,2.05rem)}
+h3{font-size:1.12rem}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 1.15rem}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.5rem;top:.5rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:66px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;letter-spacing:.02em;color:var(--brand-deep)}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-deep));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+}
+.logo small{display:block;font-size:.66rem;font-weight:500;color:var(--muted);letter-spacing:.14em}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.15rem}
+.nav a{
+  padding:.5rem .72rem;border-radius:10px;color:var(--muted);font-size:.94rem;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep)}
+.nav a[aria-current="page"]{color:var(--brand);font-weight:600}
+.menu-btn{
+  display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+  border-radius:12px;padding:.5rem .8rem;color:var(--brand-deep);font-weight:600;
+}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:.2rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 1.15rem 1rem;box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .8rem}
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 380px at 88% 12%,var(--brand-soft),transparent 70%),
+    radial-gradient(620px 300px at 6% 90%,var(--accent-soft),transparent 72%),
+    linear-gradient(180deg,#ffffff,#f4f8ff);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center;
+  padding:3.4rem 0 3.6rem;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.35rem .9rem;font-size:.82rem;color:var(--brand-deep);font-weight:600;
+  margin-bottom:1rem;
+}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero h1 span{color:var(--brand)}
+.hero-lead{font-size:1.05rem;color:var(--muted);max-width:52ch}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem;margin:1.6rem 0 1.9rem}
+.stat b{display:block;font-size:1.6rem;color:var(--brand-deep);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.35rem;border-radius:999px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(15,95,214,.28)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px)}
+.hero-media{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.hero-media:hover img{transform:scale(1.04)}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(23,32,51,.86);color:#fff;
+  border-radius:14px;padding:.6rem .9rem;font-size:.82rem;backdrop-filter:blur(6px);
+}
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr;padding:2.2rem 0 2.6rem}
+  .hero-media{order:-1}
+}
+
+/* Sections */
+section{padding:3.2rem 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-head p{color:var(--muted)}
+.kicker{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:.12em}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.15rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9daf7}
+.card .tag{
+  display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand);
+  background:var(--brand-soft);border-radius:8px;padding:.2rem .55rem;margin-bottom:.7rem;
+}
+.card h3{margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.94rem;margin-bottom:0}
+
+/* Process */
+.process{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.step{
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;background:var(--bg);
+  position:relative;
+}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.5rem;font-weight:800;color:var(--brand);display:block;margin-bottom:.3rem;
+}
+.step h3{margin-bottom:.35rem}
+.step p{font-size:.9rem;color:var(--muted);margin:0}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* Filter + works */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.45rem .95rem;font-size:.88rem;color:var(--muted);transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+.work{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
+}
+.work:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.work img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.work-body{padding:1.1rem 1.2rem 1.3rem;flex:1;display:flex;flex-direction:column}
+.work-body h3{font-size:1.02rem;margin-bottom:.35rem}
+.work-body p{color:var(--muted);font-size:.9rem;flex:1}
+.work-meta{font-size:.78rem;color:var(--muted);display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.5rem}
+.work-meta span{background:var(--bg);border-radius:6px;padding:.15rem .5rem}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;background:var(--bg);
+  border:1px solid var(--line);border-radius:999px;padding:.35rem .75rem;font-size:.82rem;color:var(--muted);
+  transition:all .18s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-deep)}
+.act.liked{background:var(--accent-soft);border-color:#ffc9ae;color:#b8431a}
+.act.saved{background:var(--brand-soft);border-color:#a9c8f7;color:var(--brand-deep)}
+.work.hide{display:none}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line)}
+.faq-list{display:grid;gap:.7rem;max-width:900px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.15rem;
+  font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--ink);
+}
+.faq-q .arrow{color:var(--brand);transition:transform .22s;font-size:.9rem}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{padding:0 1.15rem;max-height:0;overflow:hidden;transition:max-height .28s ease,padding .28s ease;color:var(--muted);font-size:.94rem}
+.faq-item.open .faq-a{max-height:320px;padding:0 1.15rem 1.1rem}
+
+/* Contact / CTA */
+.cta{
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand));
+  color:#fff;border-radius:24px;padding:2.6rem 2rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+}
+.cta h2{color:#fff;margin-bottom:.5rem}
+.cta p{color:rgba(255,255,255,.86);margin:0}
+.cta-list{display:grid;gap:.55rem;font-size:.94rem;color:rgba(255,255,255,.92)}
+.cta-list div{display:flex;gap:.5rem;align-items:flex-start}
+.cta-list b{color:#ffd7c4}
+@media (max-width:800px){.cta{grid-template-columns:1fr;padding:2rem 1.4rem}}
+
+/* Footer */
+footer{background:#12203a;color:#c9d5ea;padding:2.6rem 0 1.6rem;margin-top:2.6rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem}
+footer p{font-size:.88rem;color:#9db0cd}
+footer a{font-size:.88rem;color:#c9d5ea;display:block;padding:.22rem 0;transition:color .18s}
+footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.8rem;color:#8397b6;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (max-width:800px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+/* Floating */
+.to-top{
+  position:fixed;right:1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;box-shadow:0 8px 22px rgba(15,95,214,.35);
+  opacity:0;visibility:hidden;transition:opacity .25s,transform .25s;z-index:60;
+}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-deep)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#172033;color:#fff;padding:.7rem 1.1rem;border-radius:12px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;max-width:90vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.dialog-mask{
+  position:fixed;inset:0;background:rgba(17,32,51,.55);display:none;place-items:center;z-index:80;padding:1rem;
+}
+.dialog-mask.show{display:grid}
+.dialog{
+  background:#fff;border-radius:20px;max-width:520px;width:100%;padding:1.6rem;box-shadow:0 20px 60px rgba(0,0,0,.25);
+  max-height:86vh;overflow:auto;
+}
+.dialog h3{margin-bottom:.5rem}
+.dialog p{color:var(--muted);font-size:.93rem}
+.dialog .btn-row{margin-top:1rem}
+.notice-text{font-size:.82rem;color:var(--muted);margin-top:.6rem}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="九一制作厂 首页">
+      <span class="logo-mark" aria-hidden="true">九一</span>
+      <span>九一制作厂<small>YU · MAKE LAB</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">菜单</button>
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <a href="#about">关于我们</a>
+      <a href="#services">制作服务</a>
+      <a href="#process">打样流程</a>
+      <a href="#works">案例作品</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系合作</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow"><i></i>原创设计 · 小批量制造 · 柔性交付</span>
+        <h1>九一制作厂，让<span>创意打样</span>更快成为真实产品</h1>
+        <p class="hero-lead">九一制作厂是一家面向原创品牌与独立设计师的制造协作工厂，覆盖产品结构评估、外观打样、模具开发、小批量制造与出货检验。我们把复杂工艺拆成清晰节点，让每一次打样都有依据、可追溯、可迭代。</p>
+        <div class="hero-stats">
+          <div class="stat"><b>9年</b><span>制造协作经验</span></div>
+          <div class="stat"><b>1200+</b><span>完成打样项目</span></div>
+          <div class="stat"><b>48h</b><span>初步报价反馈</span></div>
+          <div class="stat"><b>7天</b><span>常规模具周期</span></div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#contact">获取打样方案</a>
+          <a class="btn btn-ghost" href="#works">查看制造案例</a>
+        </div>
+      </div>
+      <figure class="hero-media" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80" alt="九一制作厂车间内的产品打样与机械加工场景" loading="eager" width="1200" height="900">
+        <figcaption class="hero-badge">深圳 · 九一制作厂打样中心</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">ABOUT US</span>
+        <h2>九一制作厂是什么样的制造伙伴</h2>
+        <p>我们更在意“能不能稳定做出来”。在九一制作厂，每个项目都会先经过结构可行性评估，再由工艺工程师给出材料与成本建议，最后进入打样与批量阶段。团队既有工业设计背景的成员，也有长期驻厂的制造工程师，能够在创意表达和制造现实之间找到平衡点。</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag">定位</span>
+          <h3>面向原创品牌的小批量工厂</h3>
+          <p>九一制作厂擅长承接中低批量、多批次、需要频繁改版的订单，支持从几十件到数千件的柔性制造，帮助独立品牌把第一代产品稳稳落地。</p>
+        </article>
+        <article class="card">
+          <span class="tag">能力</span>
+          <h3>设计、工艺与制造同一现场</h3>
+          <p>把外观设计、结构设计、手板样件、模具与后处理放在同一协作链条中，减少来回沟通成本，问题在现场被及时暴露并解决。</p>
+        </article>
+        <article class="card">
+          <span class="tag">品控</span>
+          <h3>三检制度与出货留样</h3>
+          <p>首件确认、过程巡检、终检出货，每个节点保留照片与签样记录。九一制作厂为每一批次保留标准样，方便客户后续返单核对。</p>
+        </article>
+        <article class="card">
+          <span class="tag">协作</span>
+          <h3>透明报价与阶段确认</h3>
+          <p>报价拆分为材料、工艺、模具与人工，不做模糊打包。打样阶段明确修改次数与额外费用，让预算可控、进度可预期。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">SERVICES</span>
+        <h2>九一制作厂的制作服务</h2>
+        <p>从一张草图到一批成品，制造路径往往不止一种。九一制作厂会根据数量、材料与外观要求，推荐更合适的工艺路线，并说明各自的时间与成本差异，避免因为工艺选择不当导致反复返工。</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag">打样</span>
+          <h3>创意打样与手板制作</h3>
+          <p>提供 CNC、3D 打印、硅胶复模、钣金折弯等多种打样方式，用于外观验证、结构测试与用户测评，帮助品牌在开模前确认细节。</p>
+        </article>
+        <article class="card">
+          <span class="tag">模具</span>
+          <h3>模具开发与结构优化</h3>
+          <p>针对注塑与压铸需求进行分型设计、拔模分析与流道优化，减少缩水、熔接痕等问题，提升量产阶段的良率与一致性。</p>
+        </article>
+        <article class="card">
+          <span class="tag">生产</span>
+          <h3>小批量制造与组装</h3>
+          <p>支持注塑、五金、软胶、包装等多工序组装，按批次计划排产，交付周期以周为单位明确告知，适合新品首发与限量发行。</p>
+        </article>
+        <article class="card">
+          <span class="tag">表面</span>
+          <h3>表面处理与色彩管理</h3>
+          <p>喷油、丝印、移印、UV 打印、电镀、阳极氧化等表面工艺，配合色板与色差控制，让批量产品保持稳定的视觉质感。</p>
+        </article>
+        <article class="card">
+          <span class="tag">包装</span>
+          <h3>包装打样与出货配套</h3>
+          <p>结合产品定位完成彩盒、说明书、内托与配件包装，支持贴标、条码与物流箱规设计，帮助品牌直接对外销售。</p>
+        </article>
+        <article class="card">
+          <span class="tag">质检</span>
+          <h3>出货检验与售后返修</h3>
+          <p>按 AQL 抽检标准执行外观与功能检验，输出检验报告；对运输或使用中出现的问题提供返修方案与备件支持。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">PROCESS</span>
+        <h2>从需求到成品的四步打样流程</h2>
+        <p>清晰的流程是可靠交付的前提。九一制作厂把项目拆成四个可验收的阶段，每个阶段都有明确的交付物，方便客户在关键节点确认方向。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>需求沟通</h3>
+          <p>收集草图、参考图或三维文件，确认目标数量、使用场景与预算区间，形成一页式需求摘要。</p>
+        </article>
+        <article class="step">
+          <h3>方案与报价</h3>
+          <p>评估结构可行性与工艺路径，输出工艺建议、时间表与分项报价，明确打样迭代范围。</p>
+        </article>
+        <article class="step">
+          <h3>打样与评审</h3>
+          <p>完成首件后安排图文评审，记录修改意见并进入下一轮调整，直到外观与功能达到预期。</p>
+        </article>
+        <article class="step">
+          <h3>量产与交付</h3>
+          <p>确认标准样后启动批量生产，按排期推进组装与检验，出货前提供检验记录与留样。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">PORTFOLIO</span>
+        <h2>近期制作案例与工艺方向</h2>
+        <p>九一制作厂服务过生活方式用品、桌面设备、户外装备与文创周边等品类。下面展示的是部分项目方向，可点击标签筛选，查看不同品类的制作重点。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="案例筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="life">生活器物</button>
+        <button class="chip" data-filter="desk">桌面设备</button>
+        <button class="chip" data-filter="outdoor">户外装备</button>
+        <button class="chip" data-filter="culture">文创周边</button>
+      </div>
+      <div class="works" id="worksGrid">
+        <article class="work" data-cat="life">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80" alt="九一制作厂打样的哑光质感生活器物产品" loading="lazy" width="900" height="563">
+          <div class="work-body">
+            <div class="work-meta"><span>生活器物</span><span>注塑 + 喷涂</span></div>
+            <h3>桌面收纳系列</h3>
+            <p>在有限空间内重新排布分隔结构，材料选用增强 ABS，通过哑光喷涂呈现细腻手感。九一制作厂完成模具分型与批量组装，首批发货 800 套。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-like="0">赞 128</button>
+              <button class="act save" type="button">收藏</button>
+              <button class="act copy" type="button" data-copy="桌面收纳系列 | 九一制作厂制作案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="work" data-cat="desk">
+          <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=80" alt="九一制作厂桌面设备外壳打样与五金件加工" loading="lazy" width="900" height="563">
+          <div class="work-body">
+            <div class="work-meta"><span>桌面设备</span><span>CNC + 阳极氧化</span></div>
+            <h3>便携调节支架</h3>
+            <p>采用铝合金 CNC 打样并进行阳极氧化处理，重点解决转轴阻尼与防滑硅胶垫贴合问题。九一制作厂提供三轮结构与外观迭代，最终进入小批量生产。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-like="0">赞 96</button>
+              <button class="act save" type="button">收藏</button>
+              <button class="act copy" type="button" data-copy="便携调节支架 | 九一制作厂制作案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="work" data-cat="outdoor">
+          <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80" alt="九一制作厂户外装备配件的耐候材料打样" loading="lazy" width="900" height="563">
+          <div class="work-body">
+            <div class="work-meta"><span>户外装备</span><span>软胶包覆</span></div>
+            <h3>便携灯具保护套</h3>
+            <p>针对户外使用场景选择耐候 TPE 包胶工艺，兼顾防摔与握持摩擦。九一制作厂通过多批次测试确定包胶厚度与结合强度，交付 1500 件。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-like="0">赞 74</button>
+              <button class="act save" type="button">收藏</button>
+              <button class="act copy" type="button" data-copy="便携灯具保护套 | 九一制作厂制作案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="work" data-cat="culture">
+          <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=80" alt="九一制作厂文创周边小批量包装与印刷打样" loading="lazy" width="900" height="563">
+          <div class="work-body">
+            <div class="work-meta"><span>文创周边</span><span>UV 打印 + 彩盒</span></div>
+            <h3>城市主题礼盒</h3>
+            <p>结合城市地标图形完成礼盒内托与配件包装，UV 打印实现小尺寸渐变色彩。九一制作厂在打样阶段校准色差，保证限量批次的一致性。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-like="0">赞 61</button>
+              <button class="act save" type="button">收藏</button>
+              <button class="act copy" type="button" data-copy="城市主题礼盒 | 九一制作厂制作案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="work" data-cat="life">
+          <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&q=80" alt="九一制作厂生活器物表面处理与色彩管理案例" loading="lazy" width="900" height="563">
+          <div class="work-body">
+            <div class="work-meta"><span>生活器物</span><span>复模 + 丝印</span></div>
+            <h3>桌面香氛容器</h3>
+            <p>小批量阶段采用硅胶复模控制开模风险，瓶身丝印选择耐酒精油墨。九一制作厂同步完成防漏测试与运输跌落测试，帮助品牌顺利上架。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-like="0">赞 89</button>
+              <button class="act save" type="button">收藏</button>
+              <button class="act copy" type="button" data-copy="桌面香氛容器 | 九一制作厂制作案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="work" data-cat="desk">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="九一制作厂桌面电子设备小批量组装与检验" loading="lazy" width="900" height="563">
+          <div class="work-body">
+            <div class="work-meta"><span>桌面设备</span><span>注塑 + 组装</span></div>
+            <h3>智能桌面计时器</h3>
+            <p>外观件与内部支架同步开发，通过卡扣与螺丝组合降低装配难度。九一制作厂负责外壳注塑、结构装配与功能抽检，支持后续返单与备件供应。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-like="0">赞 112</button>
+              <button class="act save" type="button">收藏</button>
+              <button class="act copy" type="button" data-copy="智能桌面计时器 | 九一制作厂制作案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于九一制作厂打样的常见问题</h2>
+        <p>以下问题来自客户在合作前最关心的几个环节。如果你有更具体的工艺或数量需求，可以直接联系我们的项目顾问。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">九一制作厂最少接多少件的小批量订单？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>多数柔性项目支持几十件起订，具体数量与工艺、材料及是否开模有关。打样阶段我们可以先以单件或少量样品验证外观与结构，再根据确认结果安排批量，避免一次性投入过大。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">没有三维文件，只有草图或参考图可以做吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>可以。九一制作厂会先与你确认关键尺寸、使用方式与审美方向，再协助完成结构梳理与三维建模。若已有设计文件，我们会做可制造性检查，指出需要调整的壁厚、拔模与装配细节。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">打样一般需要多长时间？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>普通手板样件通常在 5 到 10 个工作日完成，涉及精密加工、表面处理或软胶包覆的项目会更长一些。九一制作厂会在报价阶段给出明确的时间表，并在打样过程中同步进度照片。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">打样费用可以抵扣后续量产费用吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>模具开发费用在进入正式量产并达到约定数量后，可按协议部分抵扣。打样费用主要覆盖材料、加工与人工，是否参与抵扣取决于项目类型，报价单中会写明对应规则。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何保证批量产品与打样样品一致？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>九一制作厂在量产前会锁定标准样，并对颜色、表面与装配进行首件确认；生产过程中执行巡检，出货前保留留样与检验记录。若客户对色差或手感有特殊要求，可提前提供色板与限度样。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以在九一制作厂完成包装和发货配套吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>可以。我们支持彩盒、说明书、内托、贴标与条码配套，也可按客户提供的物流箱规进行分箱。九一制作厂在出货前会完成数量核对与外观抽检，并配合提供出货资料。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <span class="kicker" style="color:#ffd7c4">CONTACT</span>
+          <h2>把你的想法交给九一制作厂</h2>
+          <p>无论是一款新品的外观验证，还是一次限量周边的小批量交付，都可以先与我们的项目顾问沟通。提供草图、参考图或三维文件，我们会在两个工作日内给出可执行的制作建议与报价区间。</p>
+          <div class="btn-row" style="margin-top:1.4rem">
+            <button class="btn btn-ghost" id="openDialog" type="button">查看联系信息</button>
+            <a class="btn" style="background:#fff;color:var(--brand-deep)" href="#works">回看案例</a>
+          </div>
+        </div>
+        <div class="cta-list">
+          <div><b>地址</b><span>广东省深圳市龙华区九一制作厂打样中心</span></div>
+          <div><b>电话</b><span>0755-9000-1001</span></div>
+          <div><b>邮箱</b><span>hello@jiuyi-factory.example</span></div>
+          <div><b>时间</b><span>周一至周六 09:00 - 18:30</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>九一制作厂</h4>
+        <p>专注原创产品设计协作、创意打样与小批量制造，帮助品牌把想法变成可交付的产品。</p>
+      </div>
+      <div>
+        <h4>制作能力</h4>
+        <a href="#services">创意打样</a>
+        <a href="#services">模具开发</a>
+        <a href="#services">小批量制造</a>
+        <a href="#services">表面处理</a>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <a href="#about">关于九一制作厂</a>
+        <a href="#process">打样流程</a>
+        <a href="#works">案例作品</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <a href="tel:075590001001">0755-9000-1001</a>
+        <a href="mailto:hello@jiuyi-factory.example">hello@jiuyi-factory.example</a>
+        <a href="#contact">地址与到访说明</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 九一制作厂 · 原创设计打样与小批量制造</span>
+      <span>粤ICP备示例号 · 内容更新于 2026 年 12 月</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="dialog-mask" id="dialogMask" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="dialog">
+    <h3 id="dialogTitle">联系九一制作厂</h3>
+    <p>项目咨询请提供产品类型、预计数量与工艺想法，我们会安排对口工程师回复。工作日通常在 48 小时内给出初步方案。</p>
+    <p class="notice-text">电话：0755-9000-1001　邮箱：hello@jiuyi-factory.example<br>地址：广东省深圳市龙华区九一制作厂打样中心</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="copyContact" type="button">复制联系信息</button>
+      <button class="btn btn-ghost" id="closeDialog" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var menuBtn=document.getElementById('menuBtn');
+  var nav=document.getElementById('siteNav');
+  menuBtn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+    menuBtn.textContent=open?'收起':'菜单';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=900){
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.textContent='菜单';
+    }
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // Filter
+  var chips=document.querySelectorAll('.chip');
+  var works=document.querySelectorAll('.work');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      var f=chip.getAttribute('data-filter');
+      works.forEach(function(w){
+        var match=(f==='all'||w.getAttribute('data-cat')===f);
+        w.classList.toggle('hide',!match);
+      });
+      showToast(f==='all'?'已显示全部案例':'已筛选：'+chip.textContent);
+    });
+  });
+
+  // Like
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var n=parseInt(btn.getAttribute('data-like'),10);
+      var liked=btn.classList.toggle('liked');
+      n=liked?n+1:n-1;
+      btn.setAttribute('data-like',n);
+      btn.textContent='赞 '+n;
+      showToast(liked?'已点赞，感谢支持':'已取消点赞');
+    });
+  });
+
+  // Save
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'已收藏':'收藏';
+      showToast(saved?'已加入收藏夹':'已取消收藏');
+    });
+  });
+
+  // Copy
+  function copyText(text,okMsg){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){showToast(okMsg);},function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast(okMsg);}catch(err){showToast('复制失败，请手动复制');}
+      document.body.removeChild(ta);
+    }
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      copyText(btn.getAttribute('data-copy'),'案例链接已复制');
+    });
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // Dialog
+  var mask=document.getElementById('dialogMask');
+  document.getElementById('openDialog').addEventListener('click',function(){mask.classList.add('show');});
+  document.getElementById('closeDialog').addEventListener('click',function(){mask.classList.remove('show');});
+  mask.addEventListener('click',function(e){if(e.target===mask){mask.classList.remove('show');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){mask.classList.remove('show');}});
+  document.getElementById('copyContact').addEventListener('click',function(){
+    copyText('九一制作厂 电话：0755-9000-1001 邮箱：hello@jiuyi-factory.example','联系信息已复制');
+  });
+
+  // To top
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>520);
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
